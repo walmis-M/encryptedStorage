@@ -48,7 +48,7 @@ class EncryptedStorage(ABC):
             logger.info("Using bytes as key")
             self.key = password
         else:
-            raise ValueError("password must be str or bytes")
+            raise TypeError("password must be str or bytes")
 
     def get_key(self, salt: bytes | None = None) -> bytes:
         """Retrieves or derives the byte encryption key.
@@ -131,7 +131,6 @@ class EncryptedStorage(ABC):
         Returns:
             Bool successful state
         """
-        pass
 
     @abstractmethod
     def get(self) -> bytes | None:
@@ -143,7 +142,6 @@ class EncryptedStorage(ABC):
         Raises:
             ValueError: If fail to get
         """
-        pass
 
     def encrypt_and_send(self, data: str) -> bool:
         """Encrypts a string and uploads the bundled payload to the Storage.
